@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>نظام اختبارات مبني على مخرجات التعلم</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">مساعد أكاديمي ذكي</p>
+          <h1>بناء اختبار مرتبط بمخرجات تعلم المقرر</h1>
+          <p class="hero-copy">
+            نموذج أولي بسيط يساعد عضو هيئة التدريس على إنشاء أسئلة، ربطها بمخرجات التعلم،
+            وتحليل أداء الطالب مع تغذية راجعة مباشرة.
+          </p>
+        </div>
+        <div class="hero-panel" aria-label="ملخص الاختبار">
+          <span>عدد الأسئلة</span>
+          <strong id="questionCountPreview">6</strong>
+          <span>توزيع تلقائي على المخرجات</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="أداة بناء الاختبار">
+        <aside class="setup-panel">
+          <h2>إعداد الاختبار</h2>
+
+          <label for="courseName">اسم المقرر</label>
+          <input id="courseName" type="text" value="مقدمة في نظم المعلومات" />
+
+          <label for="language">لغة الأسئلة</label>
+          <select id="language">
+            <option value="ar" selected>العربية</option>
+            <option value="en">English</option>
+          </select>
+
+          <label for="questionCount">عدد الأسئلة</label>
+          <input id="questionCount" type="number" min="3" max="12" value="6" />
+
+          <label for="cloInput">مخرجات التعلم</label>
+          <textarea id="cloInput" rows="7">CLO1: يشرح الطالب المفاهيم الأساسية لنظم المعلومات.
+CLO2: يميز الطالب بين أنواع البيانات ومصادرها.
+CLO3: يقترح الطالب حلولا رقمية لمشكلة تعليمية بسيطة.</textarea>
+
+          <button id="generateBtn" type="button">إنشاء الاختبار</button>
+        </aside>
+
+        <section class="quiz-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">الاختبار الحالي</p>
+              <h2 id="quizTitle">مقدمة في نظم المعلومات</h2>
+            </div>
+            <button id="gradeBtn" type="button" class="secondary">تصحيح الإجابات</button>
+          </div>
+
+          <div id="quizList" class="quiz-list" aria-live="polite"></div>
+
+          <section id="resultsPanel" class="results-panel" hidden>
+            <div>
+              <p class="eyebrow">النتيجة</p>
+              <h2 id="scoreText">0%</h2>
+            </div>
+            <div id="cloResults" class="clo-results"></div>
+            <div id="feedbackBox" class="feedback-box"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
